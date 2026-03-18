@@ -1,0 +1,531 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eventify – Event Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="header">
+    <div class="logo"><span>EventEasy</span></div>
+    <nav class="nav">
+      <a href="#home">Home</a>
+      <a href="#booking">Event Booking</a>
+      <a href="#halls">Venues</a>
+      <a href="#wedding">Wedding Planning</a>
+      <a href="#birthday">Birthday Events</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Home -->
+  <section id="home" class="section hero">
+    <div class="hero-text">
+      <h1>Perfect Moments, Professionally Planned</h1>
+      <p>
+        We design unforgettable weddings, birthdays and corporate events with
+        creativity, precision and care across premium venues in Hyderabad.
+      </p>
+      <button onclick="scrollToSection('booking')">Book Your Event</button>
+    </div>
+    <div class="hero-highlights">
+      <div class="hero-card">✔️ 50+ Weddings Planned</div>
+      <div class="hero-card">✔️ 100+ Birthday Celebrations</div>
+      <div class="hero-card">✔️ Corporate Meets & Product Launches</div>
+      <div class="hero-card">✔️ In‑house Décor, Catering & Media</div>
+    </div>
+  </section>
+
+  <!-- Featured Halls -->
+  <section id="halls" class="section light">
+    <h2>Featured Event Halls in Hyderabad</h2>
+
+    <!-- Hall filter buttons -->
+    <div class="filter-bar hall-filter">
+      <button onclick="filterHalls('all')" class="active" id="filter-halls-all">All</button>
+      <button onclick="filterHalls('wedding')" id="filter-halls-wedding">Wedding</button>
+      <button onclick="filterHalls('birthday')" id="filter-halls-birthday">Birthday</button>
+      <button onclick="filterHalls('corporate')" id="filter-halls-corporate">Corporate</button>
+    </div>
+
+    <div class="halls-grid">
+      <!-- Hall cards (each with onclick) -->
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Banjara+Hills+Hyderabad')">
+        <img src="https://plus.unsplash.com/premium_photo-1678310301887-dad749ca881d?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YmFucXVldCUyMGhhbGx8ZW58MHx8MHx8fDA%3D" alt="Opulent Crown Banquet">
+        <div class="hall-content">
+          <div class="hall-name">Opulent Crown Banquet</div>
+          <p>Capacity: 600 guests • Location: Banjara Hills</p>
+          <p class="hall-price">Rent: ₹1,50,000</p>
+          <p>Luxury indoor hall with crystal chandeliers and grand royal‑themed décor.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Gachibowli+Hyderabad')">
+        <img src="https://images.unsplash.com/photo-1542665952-14513db15293?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YmFucXVldCUyMGhhbGx8ZW58MHx8MHx8fDA%3D" alt="SkyCity Convention">
+        <div class="hall-content">
+          <div class="hall-name">SkyCity Convention</div>
+          <p>Capacity: 800 guests • Location: Gachibowli</p>
+          <p class="hall-price">Rent: ₹2,00,000</p>
+          <p>Modern convention center with LED wall, valet parking and bridal lounge.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Kukatpally+Hyderabad')">
+        <img src="https://images.unsplash.com/photo-1568530873454-e4103a0b3c71?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8YmFucXVldCUyMGhhbGx8ZW58MHx8MHx8fDA%3D" alt="Lotus Bloom Lawn">
+        <div class="hall-content">
+          <div class="hall-name">Lotus Bloom Lawn</div>
+          <p>Capacity: 400 guests • Location: Kukatpally</p>
+          <p class="hall-price">Rent: ₹80,000</p>
+          <p>Open‑air garden with fairy lights, ideal for mehendi and cocktails.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Hitech+City+Hyderabad')">
+        <img src="https://plus.unsplash.com/premium_photo-1661907977530-eb64ddbfb88a?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8YmFucXVldCUyMGhhbGx8ZW58MHx8MHx8fDA%3D" alt="Pearl Nova Convention">
+        <div class="hall-content">
+          <div class="hall-name">Pearl Nova Convention</div>
+          <p>Capacity: 1000 guests • Location: Hitec City</p>
+          <p class="hall-price">Rent: ₹2,50,000</p>
+          <p>Pillar‑less AC hall with elevated stage, green rooms and buffet pavilion.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Necklace+Road+Hyderabad')">
+        <img src="https://plus.unsplash.com/premium_photo-1678734267987-89fb2a7d878e?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8YmFucXVldCUyMGhhbGx8ZW58MHx8MHx8fDA%3D" alt="Lakefront Pavilion">
+        <div class="hall-content">
+          <div class="hall-name">Lakefront Pavilion</div>
+          <p>Capacity: 350 guests • Location: Necklace Road</p>
+          <p class="hall-price">Rent: ₹1,20,000</p>
+          <p>Indoor‑outdoor venue with lake views, perfect for sunset receptions.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Shamshabad+Hyderabad')">
+        <img src="https://images.unsplash.com/photo-1549895058-36748fa6c6a7?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGJhbnF1ZXQlMjBoYWxsfGVufDB8fDB8fHww" alt="Greenwoods Retreat">
+        <div class="hall-content">
+          <div class="hall-name">Greenwoods Retreat</div>
+          <p>Capacity: 500 guests • Location: Shamshabad</p>
+          <p class="hall-price">Rent: ₹1,80,000</p>
+          <p>Resort‑style venue with poolside lawn, cottages and bonfire zone.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Madhapur+Hyderabad')">
+        <img src="https://images.unsplash.com/photo-1666617710768-425d2d9088f8?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGJhbnF1ZXQlMjBoYWxsfGVufDB8fDB8fHww" alt="Crystal Aura Banquet">
+        <div class="hall-content">
+          <div class="hall-name">Crystal Aura Banquet</div>
+          <p>Capacity: 450 guests • Location: Madhapur</p>
+          <p class="hall-price">Rent: ₹1,40,000</p>
+          <p>Elegant hall with mirrored pillars, premium flooring and customizable lights.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Secunderabad+Hyderabad')">
+        <img src="https://images.unsplash.com/photo-1675247488725-22d1b78e75db?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGJhbnF1ZXQlMjBoYWxsfGVufDB8fDB8fHww" alt="Regalia Heights">
+        <div class="hall-content">
+          <div class="hall-name">Regalia Heights</div>
+          <p>Capacity: 550 guests • Location: Secunderabad</p>
+          <p class="hall-price">Rent: ₹1,70,000</p>
+          <p>Banquet with double‑height ceiling, in‑house audio and spacious lobby.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Kondapur+Hyderabad')">
+        <img src="https://plus.unsplash.com/premium_photo-1664530452529-60020787050a?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fGJhbnF1ZXQlMjBoYWxsfGVufDB8fDB8fHww" alt="Aurora Bliss Hall">
+        <div class="hall-content">
+          <div class="hall-name">Aurora Bliss Hall</div>
+          <p>Capacity: 300 guests • Location: Kondapur</p>
+          <p class="hall-price">Rent: ₹75,000</p>
+          <p>Cozy, fully AC hall ideal for ring ceremonies and intimate receptions.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=LB+Nagar+Hyderabad')">
+        <img src="https://images.unsplash.com/photo-1698934641149-93431f3bd4f7?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fGJhbnF1ZXQlMjBoYWxsfGVufDB8fDB8fHww" alt="Sapphire Royale Hall">
+        <div class="hall-content">
+          <div class="hall-name">Sapphire Royale Hall</div>
+          <p>Capacity: 700 guests • Location: LB Nagar</p>
+          <p class="hall-price">Rent: ₹1,90,000</p>
+          <p>Spacious banquet with separate veg & non‑veg counters.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Uppal+Hyderabad')">
+        <img src="https://images.unsplash.com/photo-1670529776258-aed0041eb4f9?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fGJhbnF1ZXQlMjBoYWxsfGVufDB8fDB8fHww" alt="Imperial Greens">
+        <div class="hall-content">
+          <div class="hall-name">Imperial Greens</div>
+          <p>Capacity: 900 guests • Location: Uppal</p>
+          <p class="hall-price">Rent: ₹2,20,000</p>
+          <p>Expansive lawn with raised stage, flower arches and covered dining bay.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Kompally+Hyderabad')">
+        <img src="https://media.istockphoto.com/id/2163211583/photo/empty-banquet-hall.webp?a=1&b=1&s=612x612&w=0&k=20&c=ElGDn7v2qYNYQP3hLAaLb3Isf905KAep7K4Pv0Jj4YA=" alt="Moonlit Mirage Convention">
+        <div class="hall-content">
+          <div class="hall-name">Moonlit Mirage Convention</div>
+          <p>Capacity: 650 guests • Location: Kompally</p>
+          <p class="hall-price">Rent: ₹2,10,000</p>
+          <p>Contemporary hall with programmable lighting and LED backdrop.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Manikonda+Hyderabad')">
+        <img src="https://plus.unsplash.com/premium_photo-1661963123153-5471a95b7042?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aGFsbHxlbnwwfHwwfHx8MA%3D%3D" alt="Orchid Elite Banquets">
+        <div class="hall-content">
+          <div class="hall-name">Orchid Elite Banquets</div>
+          <p>Capacity: 320 guests • Location: Manikonda</p>
+          <p class="hall-price">Rent: ₹85,000</p>
+          <p>Premium boutique hall with wooden flooring and elegant ceiling décor.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Attapur+Hyderabad')">
+        <img src="https://media.istockphoto.com/id/171259492/photo/wedding-reception.webp?a=1&b=1&s=612x612&w=0&k=20&c=-2rqALUeMbqnyhewb4tZ8WsjPinmToewhDQFmGUC5QU=" alt="Galaxy Star Convention">
+        <div class="hall-content">
+          <div class="hall-name">Galaxy Star Convention</div>
+          <p>Capacity: 750 guests • Location: Attapur</p>
+          <p class="hall-price">Rent: ₹1,95,000</p>
+          <p>Large AC convention with multi‑level parking and separate dining block.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Kothapet+Hyderabad')">
+        <img src="https://images.unsplash.com/photo-1601482441062-b9f13131f33a?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8d2VkZGluZyUyMGhhbGx8ZW58MHx8MHx8fDA%3D" alt="Rosewood Royale Hall">
+        <div class="hall-content">
+          <div class="hall-name">Rosewood Royale Hall</div>
+          <p>Capacity: 280 guests • Location: Kothapet</p>
+          <p class="hall-price">Rent: ₹70,000</p>
+          <p>Indoor hall with warm wood interiors and flexible table arrangements.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Mehdipatnam+Hyderabad')">
+        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8d2VkZGluZyUyMGhhbGx8ZW58MHx8MHx8fDA%3D" alt="Emerald Heritage Palace">
+        <div class="hall-content">
+          <div class="hall-name">Emerald Heritage Palace</div>
+          <p>Capacity: 500 guests • Location: Mehdipatnam</p>
+          <p class="hall-price">Rent: ₹1,25,000</p>
+          <p>Classic dome‑style function hall with traditional arches.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Bowenpally+Hyderabad')">
+        <img src="https://media.istockphoto.com/id/518095315/photo/wedding-reception.webp?a=1&b=1&s=612x612&w=0&k=20&c=vYUTyqnj5Tg2ELFmORjb8iLMcUKGrqC5U2HTWqxC1yQ=" alt="Silver Petals Garden">
+        <div class="hall-content">
+          <div class="hall-name">Silver Petals Garden</div>
+          <p>Capacity: 550 guests • Location: Bowenpally</p>
+          <p class="hall-price">Rent: ₹1,35,000</p>
+          <p>Lush lawn with center stage, walkway décor and selfie corners.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Chandanagar+Hyderabad')">
+        <img src="https://media.istockphoto.com/id/853125648/photo/wedding-hall-decorated-with-flowers.jpg?s=612x612&w=0&k=20&c=tpv8nrTbbXfZl2f60jHLDWSNp0SURmz8LnEuh9Pm-Os=" alt="Sunrise Vista Convention">
+        <div class="hall-content">
+          <div class="hall-name">Sunrise Vista Convention</div>
+          <p>Capacity: 420 guests • Location: Chandanagar</p>
+          <p class="hall-price">Rent: ₹1,10,000</p>
+          <p>Indoor hall with attached lawn, ideal for receptions and birthdays.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Miyapur+Hyderabad')">
+        <img src="https://media.istockphoto.com/id/157192563/photo/grand-piano.jpg?s=612x612&w=0&k=20&c=ISP1_mGs1Bol3ezM7edc7Jc4kYqb7So4UfCh8a8NCTQ=" alt="Celebrations Corner">
+        <div class="hall-content">
+          <div class="hall-name">Celebrations Corner</div>
+          <p>Capacity: 260 guests • Location: Miyapur</p>
+          <p class="hall-price">Rent: ₹65,000</p>
+          <p>Budget‑friendly hall suited for birthdays and engagements.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Tarnaka+Hyderabad')">
+        <img src="https://media.istockphoto.com/id/157643691/photo/wedding-ballroom-hall.jpg?s=612x612&w=0&k=20&c=1DVA5xVx-z-Tp1SpCAEdC13421k-B7DlIiUR7n7_R3o=" alt="Classic Crown Convention">
+        <div class="hall-content">
+          <div class="hall-name">Classic Crown Convention</div>
+          <p>Capacity: 620 guests • Location: Tarnaka</p>
+          <p class="hall-price">Rent: ₹1,60,000</p>
+          <p>Central AC hall with built‑in stage and kitchen access.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Begumpet+Hyderabad')">
+        <img src="https://media.istockphoto.com/id/584573082/photo/wedding-hall-or-other-function-facility-set-for-fine-dining.jpg?s=612x612&w=0&k=20&c=Ox9T0JIeGaCXPs_EEoAy5Uc98mY_kCnP9pTz06tb6iI=" alt="Royal Orchid Manor">
+        <div class="hall-content">
+          <div class="hall-name">Royal Orchid Manor</div>
+          <p>Capacity: 700 guests • Location: Begumpet</p>
+          <p class="hall-price">Rent: ₹2,30,000</p>
+          <p>Upscale city‑center banquet with chandelier foyer and valet service.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=KPHB+Hyderabad')">
+        <img src="https://media.istockphoto.com/id/134178397/photo/empty-wedding-reception-hall.jpg?s=612x612&w=0&k=20&c=4NG2jMCooykiCudzWqMxZ8v48mRdvkYlr-ElSNgMxyg=" alt="Fiesta Plaza Hall">
+        <div class="hall-content">
+          <div class="hall-name">Fiesta Plaza Hall</div>
+          <p>Capacity: 380 guests • Location: KPHB</p>
+          <p class="hall-price">Rent: ₹90,000</p>
+          <p>Colorful hall with DJ stage and kids’ play zone.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Charminar+Hyderabad')">
+        <img src="https://media.istockphoto.com/id/89444544/photo/table-setting-in-wedding-banquet.jpg?s=612x612&w=0&k=20&c=RQJlTLiwhOi1mNS1e6dB0FIBdhbj41Of9BTQdPvtUAA=" alt="Nizami Heritage Mahal">
+        <div class="hall-content">
+          <div class="hall-name">Nizami Heritage Mahal</div>
+          <p>Capacity: 450 guests • Location: Old City</p>
+          <p class="hall-price">Rent: ₹1,00,000</p>
+          <p>Heritage‑style interiors with arches and jharokha backdrops.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Pocharam+Hyderabad')">
+        <img src="https://media.istockphoto.com/id/157185012/photo/wedding-tables-for-guests.jpg?s=612x612&w=0&k=20&c=5ZDXjjgQ-2wE1Ti0ttoRKX1XnlpfhkySVo3mAe9yxnQ=" alt="Green Valley Estate">
+        <div class="hall-content">
+          <div class="hall-name">Green Valley Estate</div>
+          <p>Capacity: 550 guests • Location: Pocharam</p>
+          <p class="hall-price">Rent: ₹1,75,000</p>
+          <p>Resort with indoor hall and rooms for two‑day destination events.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Shamirpet+Hyderabad')">
+        <img src="https://media.istockphoto.com/id/157333836/photo/wedding-hall-before-diner.jpg?s=612x612&w=0&k=20&c=8sgokjBHrNu_4ACaI72pzUQAT5I9nvFmARMASibQ1TE=" alt="Shamirpet Lakeside Hall">
+        <div class="hall-content">
+          <div class="hall-name">Shamirpet Lakeside Hall</div>
+          <p>Capacity: 480 guests • Location: Shamirpet</p>
+          <p class="hall-price">Rent: ₹1,30,000</p>
+          <p>Scenic venue beside the lake, ideal for pheras and receptions.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Patancheru+Hyderabad')">
+        <img src="https://media.istockphoto.com/id/157289921/photo/reception-hall.jpg?s=612x612&w=0&k=20&c=9l6I5JFGmcg7jMQV0poGAuOqPLcUCuNMsX_hgEU0FLE=" alt="Royal Meadows Lawn">
+        <div class="hall-content">
+          <div class="hall-name">Royal Meadows Lawn</div>
+          <p>Capacity: 520 guests • Location: Patancheru</p>
+          <p class="hall-price">Rent: ₹1,20,000</p>
+          <p>Green meadows with mandap space and separate dining tents.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Rajendra+Nagar+Hyderabad')">
+        <img src="https://media.istockphoto.com/id/480635365/photo/wedding-hall-interior.jpg?s=612x612&w=0&k=20&c=V5w5i8yz_IxomnFEKE6NWXKeNjzqXwR3v8rF6dQz888=" alt="Palm Crest Convention">
+        <div class="hall-content">
+          <div class="hall-name">Palm Crest Convention</div>
+          <p>Capacity: 620 guests • Location: Rajendra Nagar</p>
+          <p class="hall-price">Rent: ₹1,85,000</p>
+          <p>Convention hall surrounded by palm trees with separate Barat entry.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Kokapet+Hyderabad')">
+        <img src="https://media.istockphoto.com/id/493116736/photo/elegant-banquet-hall-interior.jpg?s=612x612&w=0&k=20&c=5biJa6qDcoD6qzAFlCxkBnRgkAgSpKxve1DKfLr2yqY=" alt="Sunset Boulevard Lawn">
+        <div class="hall-content">
+          <div class="hall-name">Sunset Boulevard Lawn</div>
+          <p>Capacity: 450 guests • Location: Kokapet</p>
+          <p class="hall-price">Rent: ₹1,40,000</p>
+          <p>Scenic lawn overlooking hills, perfect for evening weddings.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Mallapur+Hyderabad')">
+        <img src="https://media.istockphoto.com/id/1192282894/photo/large-banquet-hall-during-the-wedding-celebration-decorated-with-decorative-elements-and-a.jpg?s=612x612&w=0&k=20&c=qGCW5aJsZEyuS1I6cZvwsl5DYGNukqZmQN3Z1r5FIVo=" alt="Carnival Convention Center">
+        <div class="hall-content">
+          <div class="hall-name">Carnival Convention Center</div>
+          <p>Capacity: 600 guests • Location: Mallapur</p>
+          <p class="hall-price">Rent: ₹1,55,000</p>
+          <p>AC convention with grand foyer and separate dining wing.</p>
+        </div>
+      </div>
+      <div class="hall-card" onclick="openMap('https://maps.google.com/?q=Kukatpally+Housing+Board+Hyderabad')">
+        <img src="https://media.istockphoto.com/id/160985444/photo/wedding-event-decorations.jpg?s=612x612&w=0&k=20&c=NEIxzLRkoryINIRbVhvUsAxOOo3hV-byfB-zDwHIcA4=" alt="Harmony Grand Hall">
+        <div class="hall-content">
+          <div class="hall-name">Harmony Grand Hall</div>
+          <p>Capacity: 380 guests • Location: KPHB 6th Phase</p>
+          <p class="hall-price">Rent: ₹95,000</p>
+          <p>Elegant AC hall with modern lighting for receptions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Event Booking -->
+  <section id="booking" class="section">
+    <h2>Event Booking</h2>
+    <form id="bookingForm" class="form">
+      <div class="two-col">
+        <div>
+          <label>Name</label>
+          <input type="text" id="name" required />
+        </div>
+        <div>
+          <label>Email</label>
+          <input type="email" id="email" required />
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <label>Phone Number</label>
+          <input type="tel" id="phone" required />
+        </div>
+        <div>
+          <label>Event Type</label>
+          <select id="eventType" required>
+            <option value="">Select</option>
+            <option value="wedding">Wedding</option>
+            <option value="birthday">Birthday</option>
+            <option value="corporate">Corporate</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <label>Event Date</label>
+          <input type="date" id="eventDate" required />
+        </div>
+        <div>
+          <label>Preferred Hall</label>
+          <select id="venueSelect" required>
+            <option value="">-- Select a venue --</option>
+            <!-- options will be populated from hall cards -->
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label>Message</label>
+        <textarea id="message" rows="3" placeholder="Tell us about your event..."></textarea>
+      </div>
+
+      <!-- Cost Calculator -->
+      <h3 style="margin:1rem 0 0.6rem;">Event Cost Estimator</h3>
+      <div class="two-col">
+        <div>
+          <label>Guest Count</label>
+          <input type="number" id="guests" min="10" value="50" />
+        </div>
+        <div>
+          <label>Theme</label>
+          <select id="theme">
+            <option value="standard">Standard</option>
+            <option value="premium">Premium</option>
+            <option value="luxury">Luxury</option>
+          </select>
+        </div>
+      </div>
+      <p class="price">
+        Estimated Cost: <span id="priceValue">₹0</span>
+      </p>
+
+      <!-- Countdown -->
+      <p class="countdown">
+        Event starts in: <span id="countdownTimer">Select a date</span>
+      </p>
+
+      <button type="submit">Submit Booking</button>
+    </form>
+  </section>
+
+  <!-- Wedding Planning -->
+  <section id="wedding" class="section light">
+    <h2>Wedding Planning</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Décor & Design</h3>
+        <p>Stage setups, varmala stage, mandap, entrance arches and personalized couple monograms.</p>
+      </div>
+      <div class="card">
+        <h3>Venues</h3>
+        <p>Banquet halls, resorts, outdoor lawns and destination wedding locations across Hyderabad.</p>
+      </div>
+      <div class="card">
+        <h3>Catering</h3>
+        <p>Multi‑cuisine menus, live counters and regional delicacies customized for your guests.</p>
+      </div>
+      <div class="card">
+        <h3>Photography</h3>
+        <p>Candid shoots, pre‑wedding sessions and cinematic wedding films with drone coverage.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Birthday Events -->
+  <section id="birthday" class="section">
+    <h2>Birthday Events</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Themes</h3>
+        <p>Cartoon, superhero, princess, neon and custom‑designed birthday themes for all ages.</p>
+      </div>
+      <div class="card">
+        <h3>Cakes</h3>
+        <p>Designer cakes, photo cakes and multi‑tier celebration cakes with themed toppers.</p>
+      </div>
+      <div class="card">
+        <h3>Entertainment</h3>
+        <p>DJ, games host, magician, tattoo artist and interactive photo booths for guests.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery with Theme Filter -->
+  <section id="gallery" class="section light">
+    <h2>Gallery</h2>
+    <div class="filter-bar">
+      <button onclick="filterGallery('all')" class="active" id="filter-all">All</button>
+      <button onclick="filterGallery('wedding')" id="filter-wedding">Wedding</button>
+      <button onclick="filterGallery('birthday')" id="filter-birthday">Birthday</button>
+      <button onclick="filterGallery('decor')" id="filter-decor">Decoration</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item wedding">
+        <img src="https://images.pexels.com/photos/265920/pexels-photo-265920.jpeg" alt="Wedding Stage" />
+        <span>Wedding Stage</span>
+      </div>
+      <div class="gallery-item birthday">
+        <img src="https://images.pexels.com/photos/169190/pexels-photo-169190.jpeg" alt="Birthday Theme" />
+        <span>Birthday Theme</span>
+      </div>
+      <div class="gallery-item decor">
+        <img src="https://images.pexels.com/photos/255379/pexels-photo-255379.jpeg" alt="Floral Entrance" />
+        <span>Floral Entrance</span>
+      </div>
+      <div class="gallery-item wedding">
+        <img src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg" alt="Couple Photoshoot" />
+        <span>Couple Photoshoot</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section">
+    <h2>Customer Reviews</h2>
+    <div id="reviews" class="reviews"></div>
+    <form id="reviewForm" class="form small">
+      <label>Your Name</label>
+      <input type="text" id="reviewName" required />
+      <label>Your Feedback</label>
+      <textarea id="reviewText" rows="2" required></textarea>
+      <button type="submit">Add Review</button>
+    </form>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section light">
+    <h2>Contact Us</h2>
+    <div class="contact-grid">
+      <div>
+        <p><strong>Head Office:</strong> 123 Dream Avenue, Banjara Hills, Hyderabad</p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+        <p><strong>Email:</strong> contact@eventeasy.com</p>
+        <p><strong>Timings:</strong> Mon–Sat, 10:00 AM – 7:00 PM</p>
+      </div>
+      <div class="map-box">
+        <iframe
+          title="EventEasy Location"
+          width="100%"
+          height="220"
+          style="border:0;border-radius:0.6rem;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.8176656769014!2d78.448288!3d17.427262!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb973f3db00001%3A0x8d3a0b9b!2sBanjara%20Hills%2C%20Hyderabad!5e0!3m2!1sen!2sin!4v1700000000000">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    © 2026 EventEasy – All Rights Reserved
+  </footer>
+
+  <!-- Image Preview Modal -->
+  <div id="imageModal" class="image-modal">
+    <div class="image-modal-content">
+      <span id="imageModalClose" class="image-modal-close">&times;</span>
+      <img id="imageModalImg" src="" alt="Event image" />
+      <p id="imageModalCaption" class="image-modal-caption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
